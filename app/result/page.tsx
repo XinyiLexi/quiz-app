@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 
 const resultMap: Record<
   string,
@@ -37,9 +34,13 @@ const resultMap: Record<
   },
 };
 
-export default function ResultPage() {
-  const searchParams = useSearchParams();
-  const type = searchParams.get("type") || "A";
+export default async function ResultPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ type?: string }>;
+}) {
+  const params = await searchParams;
+  const type = params.type || "A";
   const result = resultMap[type] || resultMap.A;
 
   return (
